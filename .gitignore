@@ -1,6 +1,7 @@
 # Large data and model directories (too large for GitHub)
 data/
 model/
+checkpoints/
 
 # Python cache
 __pycache__/
