@@ -334,31 +334,50 @@
 |------|-----|------|-----|-----|
 | CPS baseline | 0.6626 | 13.41 | 0.7548 | 5.69 |
 | CPS+E2 均值 (3 seeds) | 0.6651 (+0.003) | 11.62 (−1.79) | 0.7676 (+0.013) | 4.81 (−0.88) |
+| CPS+E2 best (E1, seed 1337) | 0.6758 (+0.013 vs CPS) | 10.31 | 0.7795 | 3.42 |
 | MagicNet baseline | 0.6754 | 6.70 | 0.7860 | 2.86 |
-| CPS+E2 best (E1, seed 1337) | 0.6758 (+0.004 vs CPS) | 10.31 | 0.7795 | 3.42 |
+| **MagicNet+E2 均值 (3 seeds)** | **0.6829** (+0.008) | **7.89** (−1.19) | **0.7942** (+0.008) | **3.16** (−0.30) |
+| MagicNet+E2 best (seed 2022) | **0.6892** (+0.014 vs MagicNet) | 7.62 | 0.7996 | 3.09 |
 
 ---
 
 ## 四、最佳权重文件说明
 
+> 所有权重已上传 GitHub: https://github.com/linvii77/bibm_GA_ours.git  
+> 本地 `best_models/` 目录包含全部权重（gitignore 仅排除 `checkpoints/` 和 `model/`）
+
 ### AMOS CPS+E2（双模型，inference 需 model_A + model_B）
-| 实验 | 最佳 val DSC | 权重文件位置 |
-|------|------------|------------|
-| seed 1337 (test DSC=0.5916) | 0.5172 @iter16k | checkpoints/AMOS_CPS_E2_seed1337/ |
-| seed 2022 (test DSC=0.5823) | 0.5012 @iter17k | checkpoints/AMOS_CPS_E2_seed2022/ |
-| seed 42 (test DSC=0.5767) | 0.5010 @iter14k | checkpoints/AMOS_CPS_E2_seed42/ |
+| 实验 | 测试 DSC | 最佳 val DSC | GitHub 路径 |
+|------|---------|------------|------------|
+| seed 1337 | 0.5916 | 0.5172 @iter16k | best_models/AMOS_CPS_E2_seed1337/best_{A,B}.pth |
+| seed 2022 | 0.5823 | 0.5012 @iter17k | best_models/AMOS_CPS_E2_seed2022/best_{A,B}.pth |
+| seed 42 | 0.5767 | 0.5010 @iter14k | best_models/AMOS_CPS_E2_seed42/best_{A,B}.pth |
 
 ### AMOS MagicNet+E2（单模型）
-| 实验 | 最佳 val DSC | 权重文件位置 |
-|------|------------|------------|
-| seed 1337 (test DSC=0.6246) | 0.5361 @iter17k | checkpoints/AMOS_MagicNet_E2_seed1337/ |
-| seed 2022 (test DSC=0.6273) | 0.5430 @iter14k | checkpoints/AMOS_MagicNet_E2_seed2022/ |
-| seed 42 (test DSC=0.6262) | 0.5349 @iter16k | checkpoints/AMOS_MagicNet_E2_seed42/ |
+| 实验 | 测试 DSC | 最佳 val DSC | GitHub 路径 |
+|------|---------|------------|------------|
+| seed 1337 | 0.6246 | 0.5361 @iter17k | best_models/AMOS_MagicNet_E2_seed1337/best.pth |
+| seed 2022 | 0.6273 | 0.5430 @iter14k | best_models/AMOS_MagicNet_E2_seed2022/best.pth |
+| seed 42 | 0.6262 | 0.5349 @iter16k | best_models/AMOS_MagicNet_E2_seed42/best.pth |
 
-### Synapse CPS+E2
-| 实验 | 最佳 val DSC | 权重文件位置 |
-|------|------------|------------|
-| seed 1337 (test DSC=0.6751) | 0.6638 @iter11.5k | checkpoints/Synapse_CPS_E2_seed1337/ |
+### Synapse CPS+E2（双模型，inference 需 model_A + model_B）
+| 实验 | 测试 DSC | 最佳 val DSC | GitHub 路径 |
+|------|---------|------------|------------|
+| seed 1337 | 0.6751 | 0.6638 @iter11.5k | best_models/Synapse_CPS_E2_seed1337/best_{A,B}.pth |
+| seed 2022 | 0.6562 | 0.6409 @iter11k | best_models/Synapse_CPS_E2_seed2022/best_{A,B}.pth |
+| seed 42 | 0.6640 | 0.6450 @iter12k | best_models/Synapse_CPS_E2_seed42/best_{A,B}.pth |
+
+### Synapse MagicNet+E2（单模型）
+| 实验 | 测试 DSC | 最佳 val DSC | GitHub 路径 |
+|------|---------|------------|------------|
+| seed 1337 | 0.6737 | 0.6618 @iter16.5k | best_models/Synapse_MagicNet_E2_seed1337/best.pth |
+| seed 2022 | **0.6892** | 0.6679 @iter14k | best_models/Synapse_MagicNet_E2_seed2022/best.pth |
+| seed 42 | 0.6859 | 0.6665 @iter16.5k | best_models/Synapse_MagicNet_E2_seed42/best.pth |
+
+### Synapse MagicNet baseline（对照）
+| 实验 | 测试 DSC | GitHub 路径 |
+|------|---------|------------|
+| seed 1337 | 0.6754 | best_models/Synapse_MagicNet_baseline_seed1337/best.pth |
 
 ---
 
